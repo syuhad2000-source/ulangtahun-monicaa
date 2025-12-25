@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Surat Ulang Tahun Ngawiii 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Patrick+Hand&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{
+  margin:0;font-family:"Quicksand",sans-serif;
+  background:linear-gradient(135deg,#ffd6e8,#fff4e3);
+  color:#5a0035;overflow:hidden;
+}
+.container{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative}
+h1{font-family:'Great Vibes',cursive;color:#c85a7b;font-size:3rem;text-shadow:2px 2px 6px rgba(255,182,193,.6)}
+.envelope{width:180px;height:120px;background:#ffb6c1;border-radius:10px;box-shadow:0 0 20px rgba(255,192,203,.6);cursor:pointer;position:relative;transition:.3s}
+.envelope:hover{transform:scale(1.05)}
+.envelope:before,.envelope:after{content:"";position:absolute;width:0;height:0;border-style:solid}
+.envelope:before{top:0;left:0;border-width:0 90px 60px 90px;border-color:transparent transparent #ffc0cb transparent}
+.envelope:after{bottom:0;left:0;border-width:60px 90px 0 90px;border-color:#ffd1dc transparent transparent transparent}
+.page{display:none;opacity:0;transform:translateX(50px);background:#fffdf7;border-radius:15px;padding:30px 40px;max-width:560px;border:3px dashed #ffb6c1;transition:opacity 1s ease,transform 1s ease}
+.page.show{opacity:1;transform:translateX(0)}
+.page p{font-family:'Patrick Hand',cursive;font-size:1.25rem;line-height:1.8;color:#6a2042;white-space:pre-wrap}
+button{margin-top:15px;background:linear-gradient(135deg,#f9a1c2,#fdd3b5);border:none;padding:10px 25px;border-radius:25px;cursor:pointer;color:#5a0035;font-weight:bold;font-family:"Quicksand",sans-serif;font-size:1rem;transition:.3s}
+button:hover{transform:scale(1.05);box-shadow:0 0 10px rgba(255,183,197,.7)}
+.bunny{width:110px;margin-bottom:20px;animation:hop 2s infinite ease-in-out}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hearts{position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden;z-index:-1}
+.hearts span{position:absolute;display:block;color:rgba(255,105,180,.4);animation:float 6s linear infinite}
+@keyframes float{0%{transform:translateY(100vh)scale(0)}100%{transform:translateY(-10vh)scale(1)}}
+
+/* Balon Mengambang 🎈 */
+.balloons {
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  z-index:-1;
+}
+.balloons span {
+  position:absolute;
+  display:block;
+  font-size:2.5rem;
+  animation:fly 10s linear infinite;
+}
+@keyframes fly {
+  0% { transform: translateY(100vh) scale(0.8); opacity:0; }
+  50% { opacity:1; }
+  100% { transform: translateY(-10vh) scale(1.2); opacity:0; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Selamat Ulang Tahun Ngawiii 🎂</h1>
+  <div class="envelope" id="envelope"></div>
+
+  <div class="page" id="page1">
+    <img src="https://cdn-icons-png.flaticon.com/512/616/616430.png" class="bunny">
+    <p id="text1"></p>
+    <button onclick="nextPage(2)">Klik wii ➜</button>
+  </div>
+  <div class="page" id="page2">
+    <img src="https://cdn-icons-png.flaticon.com/512/616/616430.png" class="bunny">
+    <p id="text2"></p>
+    <button onclick="nextPage(3)">Klik lagi jangan bosen:) ➜</button>
+  </div>
+  <div class="page" id="page3">
+    <img src="https://cdn-icons-png.flaticon.com/512/616/616430.png" class="bunny">
+    <p id="text3"></p>
+    <button onclick="nextPage(4)">hayo mulai penasaran  ➜</button>
+  </div>
+  <div class="page" id="page4">
+    <img src="https://cdn-icons-png.flaticon.com/512/616/616430.png" class="bunny">
+    <p id="text4"></p>
+    <p><strong>Dengan tulus, dari seseorang yang ingin melihatmu bahagia 💖</strong></p>
+  </div>
+</div>
+
+<div class="hearts">
+  <span style="left:5%;animation-delay:0s;">💖</span>
+  <span style="left:25%;animation-delay:2s;">💞</span>
+  <span style="left:45%;animation-delay:4s;">💗</span>
+  <span style="left:65%;animation-delay:1s;">💓</span>
+  <span style="left:85%;animation-delay:3s;">💘</span>
+</div>
+
+<!-- Balon Mengambang 🎈 -->
+<div class="balloons">
+  <span style="left:10%;animation-delay:0s;color:red;">🎈</span>
+  <span style="left:30%;animation-delay:3s;color:blue;">🎈</span>
+  <span style="left:50%;animation-delay:6s;color:orange;">🎈</span>
+  <span style="left:70%;animation-delay:2s;color:purple;">🎈</span>
+  <span style="left:85%;animation-delay:5s;color:green;">🎈</span>
+</div>
+
+<!-- Tambahkan library confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+const pages={
+1:"Hai kamu yang istimewa...\nHari ini adalah hari yang penuh senyum dan cahaya.\nSemoga langkahmu selalu ringan seperti halnya angin yang berhembus✨",
+2:"Terima kasih telah membawa warna ke dalam hidup banyak orang.\nDunia jadi lebih cerah dengan kebaikan hatimu 🌸",
+3:"Setiap tahun adalah petualangan baru.\nIsilah dengan tawa, pelukan, dan keberanian seperti penjelajah yang berani menjelajah hutan mimpi 🌷",
+4:"Selamat ulang tahun 🎉\nSemoga hidupmu selalu dipenuhi kehangatan, harapan, dan keajaiban kecil yang membuatmu tersenyum setiap hari🎈 "
+};
+const envelope=document.getElementById('envelope');
+
+// Fungsi confetti
+function launchConfetti(){
+  confetti({
+    particleCount: 120,
+    spread: 80,
+    origin: { y: 0.6 }
+  });
+}
+
+// Efek suara ketikan bisa ditambahkan nanti jika diinginkan
+function showPage(n){
+  document.querySelectorAll('.page').forEach(p=>{
+    p.style.display='none';
+    p.classList.remove('show');
+  });
+  const page=document.getElementById('page'+n);
+  page.style.display='block';
+  setTimeout(()=>page.classList.add('show'),50);
+  typeText('text'+n,pages[n]);
+}
+
+envelope.addEventListener('click',()=>{
+  envelope.style.display='none';
+  showPage(1);
+  launchConfetti(); // confetti saat amplop dibuka
+});
+
+function typeText(id,text){
+  const el=document.getElementById(id);
+  el.textContent='';
+  let i=0;
+  const speed=45;
+  function t(){
+    if(i<text.length){
+      el.textContent+=text.charAt(i);
+      i++;
+      setTimeout(t,speed);
+    }
+  }
+  t();
+}
+
+function nextPage(n){
+  showPage(n);
+  launchConfetti(); // confetti tiap pindah halaman
+}
+</script>
+<div class="page" id="page4">
+  <img src="https://cdn-icons-png.flaticon.com/512/3081/3081559.png" alt="Kue Ulang Tahun" style="width:150px;margin-bottom:20px;">
+  <img src="https://cdn-icons-png.flaticon.com/512/616/616430.png" class="bunny">
+  <p id="text4"></p>
+  <p><strong>Dengan tulus, dari seseorang yang ingin melihatmu bahagia 💖</strong></p>
+</div>  
+</body>
+</html>
